@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A/L ICT Studio — Number System Converter</title>
+    <link rel="stylesheet" href="style4.css" />
+</head>
+<body>
+    <div class="shell">
+        <header class="top-nav">
+            <div>
+                <span class="pill">A/L ICT PRACTICAL LAB</span>
+                <h1>Number System Converter</h1>
+            </div>
+            <nav class="nav-links" aria-label="Pages">
+                <a href="index4.html" class="nav-link">1. Logic Gates</a>
+                <a href="converter.html" class="nav-link active">2. Number Systems</a>
+            </nav>
+        </header>
+
+        <main class="card converter-card">
+            <div class="card-head-row">
+                <div>
+                    <h2>Decimal, Binary, Octal &amp; Hexadecimal</h2>
+                    <p class="muted">Convert across all four A/L number bases with step-by-step calculation.</p>
+                </div>
+                <button type="button" id="swapBtn" class="ghost-btn">⇄ Swap Bases</button>
+            </div>
+
+            <div class="presets-row">
+                <span class="muted">Samples:</span>
+                <button type="button" class="preset-btn" data-val="10110" data-from="2" data-to="10">10110₂ → 10</button>
+                <button type="button" class="preset-btn" data-val="77" data-from="8" data-to="2">77₈ → 2</button>
+                <button type="button" class="preset-btn" data-val="255" data-from="10" data-to="16">255₁₀ → 16</button>
+                <button type="button" class="preset-btn" data-val="1F" data-from="16" data-to="10">1F₁₆ → 10</button>
+            </div>
+
+            <div class="conv-grid-3">
+                <div class="control-group">
+                    <label for="sourceBase">From Base</label>
+                    <select id="sourceBase">
+                        <option value="2">Binary (Base 2)</option>
+                        <option value="8">Octal (Base 8)</option>
+                        <option value="10" selected>Decimal (Base 10)</option>
+                        <option value="16">Hexadecimal (Base 16)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="targetBase">To Base</label>
+                    <select id="targetBase">
+                        <option value="2">Binary (Base 2)</option>
+                        <option value="8">Octal (Base 8)</option>
+                        <option value="10">Decimal (Base 10)</option>
+                        <option value="16" selected>Hexadecimal (Base 16)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="numInput">Input Value</label>
+                    <input type="text" id="numInput" placeholder="e.g., 25 or 10110 or 1F" autocomplete="off" />
+                </div>
+            </div>
+
+            <p id="convError" class="error-msg hidden"></p>
+
+            <div class="target-banner">
+                <div>
+                    <span class="muted">Selected Target Result</span>
+                    <div class="target-val-row">
+                        <strong id="targetOut">—</strong>
+                        <span id="targetBaseSub" class="mini-tag">Base 16</span>
+                    </div>
+                </div>
+                <button type="button" id="copyBtn" class="ghost-btn">Copy Result</button>
+            </div>
+
+            <div class="results-grid">
+                <div class="res-item">
+                    <span>Binary (Base 2)</span>
+                    <strong id="resBin">—</strong>
+                </div>
+                <div class="res-item">
+                    <span>Octal (Base 8)</span>
+                    <strong id="resOct">—</strong>
+                </div>
+                <div class="res-item">
+                    <span>Decimal (Base 10)</span>
+                    <strong id="resDec">—</strong>
+                </div>
+                <div class="res-item">
+                    <span>Hexadecimal (Base 16)</span>
+                    <strong id="resHex">—</strong>
+                </div>
+            </div>
+
+            <div class="steps-box">
+                <div class="card-head-row">
+                    <h3>Step-by-Step Breakdown</h3>
+                    <span id="methodTag" class="mini-tag">Calculation</span>
+                </div>
+                <div id="stepsList" class="steps-content"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="converter.js"></script>
+</body>
+</html>
